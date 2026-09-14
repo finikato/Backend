@@ -1,0 +1,39 @@
+body 
+{ 
+    font-family: Arial;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #ffffff;
+}
+h1 
+{ 
+    color: #5c5860; 
+}
+.card { 
+    background: rgba(255, 255, 255, 0.874); 
+    border-radius: 10px; 
+    padding: 20px; margin: 20px 0; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+.card h2 { 
+    margin-top: 0; 
+    color: #667eea; 
+    border-bottom: 2px;
+    padding-bottom: 10px; 
+    }
+.info p { 
+    margin: 8px 0; 
+}
+.info b {
+    display: inline-block;
+    width: 180px;
+    color: #4d4a4a;
+}
+pre {
+    background: #19192a;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}

@@ -1,22 +1,24 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<title>Hello world page</title>
-    <link rel="stylesheet" href="style.css" type="text/css"/>
+    <meta charset="UTF-8">
+    <title>Практические работы</title>
 </head>
 <body>
-<h1>Таблица пользователей данного продукта</h1>
-<table>
-    <tr><th>Id</th><th>Name</th><th>Surname</th></tr>
-<?php
-$mysqli = new mysqli("db", "user", "password", "appDB");
-$result = $mysqli->query("SELECT * FROM users");
-foreach ($result as $row){
-    echo "<tr><td>{$row['ID']}</td><td>{$row['name']}</td><td>{$row['surname']}</td></tr>";
-}
-?>
-</table>
-<?php
-phpinfo();
-?>
+    <div>
+        <h1>Практическая работа 1.2</h1>
+        
+        <div>
+            <a href="tsk1/tsk1.php?num=5">Открыть Drawer</a>
+        </div>
+
+        <div>
+            <a href="tsk2/tsk2.php?array=5,3,8,1,9,2">Открыть Сортировку</a>
+        </div>
+
+        <div>
+            <a href="tsk3/tsk3.php">Открыть Server Info</a>
+        </div>
+    </div>
 </body>
 </html>
