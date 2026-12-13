@@ -1,0 +1,589 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700&display=swap');
+
+/* Базовые настройки */
+:root {
+    --primary: #6a11cb;
+    --secondary: #2575fc;
+    --accent: #ffd700;
+    --text: #f8f9fa;
+    --text-muted: #cfc8dc;
+    --surface: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.15);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: 'Mulish', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: linear-gradient(60deg, #5c0808, #2b1383, #2f014b) fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка*/
+.topbar {
+    position: sticky; 
+    top: 0; 
+    z-index: 100;
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    gap: 20px; 
+    padding: 12px 30px; 
+    height: 70px;
+    background: linear-gradient(80deg, #9d0808 0%, #20184a 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.topbar .brand {
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+    color: #fff; 
+    font-weight: 700; 
+    font-size: 1.15rem; 
+    text-decoration: none;
+}
+
+.topbar .brand-logo {
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%; 
+    object-fit: cover;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.topbar nav { 
+    display: flex; 
+    align-items: center; 
+    gap: 4px; 
+    flex-wrap: wrap; 
+}
+
+.topbar nav a {
+    color: #fff; 
+    padding: 8px 16px; 
+    border-radius: 10px;
+    font-size: 0.92rem; 
+    font-weight: 500; 
+    text-decoration: none;
+    transition: var(--transition); 
+    border: 1px solid transparent;
+}
+
+.topbar nav a:hover { 
+    background: rgba(255,255,255,0.12); 
+}
+
+.topbar nav a.active { 
+    background: rgba(255,255,255,0.18); 
+    border-color: rgba(255,255,255,0.35); 
+}
+
+.topbar nav a.logout { 
+    color: #ffd5c2; 
+}
+
+.topbar nav a.logout:hover { 
+    background: rgba(255,0,0,0.18); 
+}
+
+/* Контейнеры, карточки */
+.container { 
+    max-width: 1200px; 
+    width: 100%; 
+    margin: 32px auto; 
+    padding: 0 20px; 
+    flex: 1; 
+}
+
+.auth-wrap { 
+    max-width: 500px; 
+    margin: 40px auto; 
+}
+
+.hero { 
+    text-align: center; 
+    margin-bottom: 40px; 
+}
+.hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+.hero h1 { 
+    font-size: clamp(1.8rem, 5vw, 3rem); 
+}
+
+.hero .accent {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.hero-text {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card, .form-container, .player-card {
+    background: var(--surface); 
+    border: 1px solid var(--border);
+    border-radius: var(--radius); 
+    padding: 25px;
+    box-shadow: var(--shadow); 
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+}
+
+.player-card { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 25px; 
+}
+
+.player-info h1 { 
+    font-size: 1.5rem; 
+    color: #fff; 
+}
+
+.player-info h1 span {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+}
+
+.stats { 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+    color: var(--accent); 
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); 
+}
+
+/* Формы */
+legend { 
+    display: block; 
+    font-size: 1.3rem; 
+    font-weight: 700; 
+    margin-bottom: 20px; 
+    color: var(--text); 
+}
+
+.form-section { 
+    margin-bottom: 20px; 
+    border-bottom: 1px solid var(--border); 
+    padding-bottom: 15px; 
+}
+
+.form-section:last-child { 
+    border-bottom: none; 
+}
+
+label { 
+    display: block; 
+    font-weight: 600; 
+    margin-bottom: 6px; 
+    font-size: 0.9rem; 
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+    width: 100%; 
+    padding: 12px; 
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border); 
+    border-radius: 8px;
+    color: #fff; 
+    font-family: inherit; 
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus { 
+    outline: none; 
+    border-color: var(--accent); 
+    box-shadow: 0 0 10px rgba(255,215,0,0.3); 
+}
+
+select option { 
+    color: #000; 
+}
+
+textarea { 
+    resize: vertical; 
+    min-height: 80px; 
+}
+
+/* Кнопки */
+button, .btn, .btn-submit, .btn-receive {
+    display: inline-block; 
+    border: none; 
+    border-radius: 25px;
+    padding: 12px 30px; 
+    font-size: 1rem; 
+    font-weight: 700;
+    cursor: pointer; 
+    text-decoration: none; 
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    background: #f0f2f5; 
+    color: #1a1d2d;
+}
+
+button:hover, .btn:hover, .btn-submit:hover, .btn-receive:hover {
+    background: #fff; 
+    transform: translateY(-2px);
+}
+
+/* Почта */
+.mail-layout { 
+    display: flex; 
+    gap: 20px; 
+    height: calc(100vh - 220px); 
+    min-height: 500px; 
+}
+
+.mail-list {
+    flex: 0 0 380px; 
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); 
+    border-radius: var(--radius);
+    overflow-y: auto; 
+    backdrop-filter: blur(10px); 
+    box-shadow: var(--shadow);
+}
+
+.mail-item {
+    display: block; 
+    padding: 15px 20px; 
+    border-bottom: 1px solid var(--border);
+    text-decoration: none; 
+    color: var(--text); 
+    transition: var(--transition);
+}
+
+.mail-item:hover { 
+    background: rgba(255,255,255,0.1); 
+}
+
+.mail-item.active { 
+    background: rgba(255,255,255,0.15); 
+    border-left: 4px solid var(--accent); 
+}
+
+.mail-item-title { 
+    font-weight: 600; 
+    margin-bottom: 5px; 
+    color: #fff; 
+}
+
+.mail-item-sender { 
+    font-size: 0.8rem; 
+    color: var(--text-muted); 
+}
+
+.mail-item.unread .mail-item-title::before { 
+    content: '●'; 
+    color: #ff4b2b; 
+    margin-right: 8px; 
+}
+
+.mail-content {
+    flex: 1; 
+    background: rgba(255,255,255,0.05); 
+    border: 1px solid var(--border);
+    border-radius: var(--radius); 
+    display: flex; 
+    flex-direction: column;
+    padding: 30px; 
+    box-shadow: var(--shadow);
+}
+
+.mail-content-header { 
+    border-bottom: 1px solid var(--border); 
+    padding-bottom: 20px; 
+    margin-bottom: 20px; 
+}
+
+.mail-content-title { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    color: #fff; 
+    margin-bottom: 10px; 
+}
+
+.mail-content-meta { 
+    font-size: 0.9rem; 
+    color: var(--text-muted); 
+}
+
+.mail-content-body { 
+    flex: 1; 
+    color: #e2e8f0; 
+}
+
+.mail-rewards { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 20px; 
+    flex-wrap: wrap; 
+}
+
+.reward-box {
+    background: rgba(0,0,0,0.3); 
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 8px; 
+    padding: 10px; 
+    text-align: center; 
+    width: 90px;
+}
+
+.reward-box .reward-count { 
+    font-weight: 700; 
+    color: #fff; 
+}
+
+.reward-box .reward-name { 
+    font-size: 0.75rem; 
+    color: var(--text-muted); 
+}
+
+.reward-box.reward-gold { 
+    border-color: #ffd700 !important; 
+    background: rgba(255,215,0,0.1) !important; 
+}
+
+.reward-box.reward-exp { 
+    border-color: #38ef7d !important; 
+    background: rgba(56,239,125,0.1) !important; 
+}
+
+.reward-box.reward-item { 
+    border-color: #8e2de2 !important; 
+    background: rgba(142,45,226,0.1) !important; 
+}
+
+.reward-box.reward-potion { 
+    border-color: #ff4b2b !important; 
+    background: rgba(255,75,43,0.1) !important; 
+}
+.mail-actions { 
+    display: flex; 
+    justify-content: flex-end; 
+    margin-top: 30px; 
+    padding-top: 20px; 
+    border-top: 1px solid var(--border); 
+}
+
+.status-claimed { 
+    color: #8ef3b5; 
+    background: rgba(46,204,113,0.15); 
+    padding: 8px 16px; 
+    border-radius: 8px; 
+    border: 1px solid rgba(46,204,113,0.4); 
+}
+
+.empty-mail { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    height: 100%; 
+    color: var(--text-muted); 
+}
+
+/* Выпадающие блоки*/
+details { 
+    margin-top: 30px; 
+    background: rgba(0,0,0,0.2); 
+    border: 1px solid var(--border); 
+    border-radius: 12px; 
+    padding: 15px; 
+}
+
+summary { 
+    color: var(--text-muted); 
+    cursor: pointer; 
+    font-weight: 600; 
+    outline: none; 
+}
+
+summary:hover { 
+    color: #fff; 
+}
+
+.gen-form label { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    color: var(--text-muted); 
+    margin-bottom: 8px; 
+    cursor: pointer; 
+}
+
+/* Уведомления(логин и т.д.)*/
+.alert { 
+    padding: 14px 20px; 
+    border-radius: 10px; 
+    margin-bottom: 20px; 
+    font-weight: 500; 
+}
+
+.alert-error { 
+    background: rgba(255,75,43,0.18); 
+    color: #ffb4a1; 
+    border: 1px solid rgba(255,75,43,0.45); 
+}
+
+.alert-success { 
+    background: rgba(46,204,113,0.15); 
+    color: #8ef3b5; 
+    border: 1px solid rgba(46,204,113,0.45); 
+}
+/* Адаптация под телефоны */
+@media (max-width: 768px) {
+    .mail-layout { 
+        flex-direction: column; 
+        height: auto; 
+    }
+    .mail-list { 
+        flex: none; 
+        max-height: 300px; 
+    }
+    .topbar { 
+        flex-wrap: wrap; 
+        height: auto; 
+        padding: 10px 14px; 
+    }
+    .player-card { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 15px; 
+    }
+    .container { 
+        margin: 20px auto; 
+        padding: 0 15px; 
+    }
+    th, td { 
+        padding: 8px 10px; 
+        font-size: 0.85rem; 
+    }
+}
+/* Светлая тема */
+body.theme-white {
+    background: #f4f6f8;
+    background-image: none;
+    color: #1a1d2d;
+}
+body.theme-white .topbar {
+    background: linear-gradient(80deg, #e0e0e0 0%, #ffffff 100%);
+}
+body.theme-white .card, 
+body.theme-white .form-container,
+body.theme-white .mail-list,
+body.theme-white .mail-content {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #1a1d2d;
+}
+body.theme-white .mail-content-body {
+    color: #1a1d2d;
+}
+body.theme-white input, 
+body.theme-white textarea, 
+body.theme-white select {
+    background: #f9f9f9;
+    color: #1a1d2d;
+    border-color: #cbd5e1;
+}
+body.theme-white .mail-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+body.theme-white .status-claimed {
+    background: rgba(46,204,113,0.15);
+    color: #1e7e4e;
+}
+/* Текст в шапке (меню) */
+body.theme-white .topbar .brand,
+body.theme-white .topbar nav a {
+    color: #1a1d2d !important;
+}
+
+/* Заголовки (Settings, Mail, Profile) */
+body.theme-white legend,
+body.theme-white h1,
+body.theme-white h2,
+body.theme-white h3,
+body.theme-white .mail-content-title,
+body.theme-white .mail-item-title {
+    color: #1a1d2d !important;
+}
+
+/* Обычный текст, подписи к полям (Theme, Language) */
+body.theme-white label,
+body.theme-white p,
+body.theme-white .hero-text,
+body.theme-white .hero-subtitle,
+body.theme-white .mail-content-body,
+body.theme-white .mail-item-sender {
+    color: #333333 !important;
+}
+
+/* Текст в полях ввода (выпадающие списки) */
+body.theme-white input,
+body.theme-white select,
+body.theme-white textarea {
+    color: #1a1d2d !important;
+    background-color: #ffffff !important;
+}
+
+/* Рамки в выпадающих списках */
+body.theme-white select {
+    border: 1px solid #cbd5e1 !important;
+}
+/* Исправление для выпадающих блоков (Генератор наград, Написать игроку) в светлой теме */
+body.theme-white summary {
+    color: #1a1d2d !important;
+}
+
+body.theme-white details {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body.theme-white .gen-form label,
+body.theme-white details label {
+    color: #333333 !important;
+}
+
+/* Чтобы текст в чекбоксах и мелких подписях тоже был темным */
+body.theme-white details span,
+body.theme-white details div {
+    color: #1a1d2d;
+}
+
+.card form {
+    margin-top: 20px;
+}
